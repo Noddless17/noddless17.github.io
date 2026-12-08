@@ -1,215 +1,163 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portafolio y hoja de vida de Nombre Apellido, Desarrollador(a) Web.">
-<title>Nombre Apellido | Portafolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0e0f1a;--card:#171827;--line:#262840;--text:#e8e8f0;--muted:#9a9bb5;--accent:#ff7a59;--accent2:#ffb36b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;height:auto}
-section{padding:90px 8%}
-h2{font-size:2.2rem;margin:0 0 .3rem}
-h2 span,.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);margin:0 0 2.5rem}
-.btn{display:inline-block;padding:.7rem 1.6rem;border-radius:999px;font-weight:600;border:2px solid var(--accent);transition:.2s}
-.btn.fill{background:var(--accent);color:#14141f}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px #ff7a5944}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 8%;background:#0e0f1ad9;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:1.4rem;letter-spacing:.05em}
-.logo b{color:var(--accent)}
-nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
-nav a{color:var(--muted);font-size:.95rem}
-nav a:hover{color:var(--accent)}
-/* hero */
-#inicio{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:3rem;padding-top:120px}
-#inicio small{color:var(--accent);font-size:1.1rem}
-#inicio h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;margin:.3rem 0}
-#inicio .rol{font-size:1.3rem;color:var(--muted);margin:0 0 2rem}
-.acciones{display:flex;gap:1rem;flex-wrap:wrap}
-.redes{display:flex;gap:.8rem;margin-top:2rem}
-.redes a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;font-size:.8rem;font-weight:600;color:var(--muted)}
-.redes a:hover{border-color:var(--accent);color:var(--accent)}
-.foto{justify-self:center;width:min(360px,80vw);aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(var(--accent),var(--accent2),var(--accent))}
-.foto>*{width:100%;height:100%;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:5rem;font-weight:800;color:var(--line);object-fit:cover}
-/* sobre mi */
-.sobre{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.2rem}
-dt{color:var(--muted)}
-dd{margin:0;font-weight:600}
-.fortalezas{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem;list-style:none;padding:0;counter-reset:f}
-.fortalezas li{counter-increment:f}
-.fortalezas li::before{content:"0" counter(f);display:block;font-size:1.8rem;font-weight:800;color:var(--accent)}
-/* servicios */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.icono{font-size:2rem}
-.card h3{margin:.6rem 0 .4rem}
-.card p{color:var(--muted);margin:0}
-/* trayectoria */
-.trayectoria{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-.linea{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
-.linea li{position:relative;margin-bottom:1.8rem}
-.linea li::before{content:"";position:absolute;left:-1.85rem;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
-.linea time{color:var(--accent2);font-size:.9rem}
-.linea h4{margin:.1rem 0}
-.linea p{margin:0;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:2.5rem 0 0}
-.chips li{padding:.35rem 1rem;border:1px solid var(--line);border-radius:999px;font-size:.9rem}
-/* proyectos */
-.proyecto{padding:0;overflow:hidden;transition:.2s}
-.proyecto:hover{transform:translateY(-4px);border-color:var(--accent)}
-.miniatura{aspect-ratio:16/10;display:grid;place-items:center;font-weight:800;font-size:1.4rem;color:#ffffffcc}
-.proyecto:nth-child(3n+1) .miniatura{background:linear-gradient(135deg,#ff7a59,#7b2ff7)}
-.proyecto:nth-child(3n+2) .miniatura{background:linear-gradient(135deg,#1fa2ff,#12d8fa)}
-.proyecto:nth-child(3n) .miniatura{background:linear-gradient(135deg,#f7971e,#ffd200)}
-.proyecto div:last-child{padding:1.2rem 1.4rem}
-.proyecto small{color:var(--accent)}
-/* contacto */
-#contacto{text-align:center}
-.medios{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:900px;margin:0 auto 2rem;text-align:left}
-.medios a:hover{border-color:var(--accent)}
-.medios span{display:block;color:var(--muted);font-size:.85rem}
-footer{padding:2rem;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
-.arriba{position:fixed;right:1.5rem;bottom:1.5rem;width:44px;height:44px;border-radius:12px;background:var(--accent);color:#14141f;display:grid;place-items:center;font-weight:800}
-@media(max-width:860px){
- header{flex-direction:column;gap:.5rem}
- nav ul{gap:1rem;font-size:.85rem;flex-wrap:wrap;justify-content:center}
- #inicio,.sobre,.trayectoria{grid-template-columns:1fr}
- #inicio{padding-top:150px;text-align:center}
- .foto{grid-row:1;width:220px}
- .acciones,.redes{justify-content:center}
- .grid3{grid-template-columns:1fr}
- .fortalezas{grid-template-columns:1fr 1fr}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio web en formato de CV de Nombre Apellido.">
+  <title>Nombre Apellido | Portafolio CV</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<header>
-  <a class="logo" href="#inicio">N<b>.</b>A</a>
-  <nav aria-label="principal">
-    <ul>
-      <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#trayectoria">Trayectoria</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-  </nav>
-</header>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<main>
-  <section id="inicio">
-    <div>
-      <small>Hola, mi nombre es</small>
-      <h1>Nombre <span class="grad">Apellido</span></h1>
-      <p class="rol">Desarrollador(a) Web · Frontend</p>
-      <div class="acciones">
-        <a class="btn fill" href="#contacto">Hablemos</a>
-        <a class="btn" href="cv.pdf" download>Descargar CV</a>
-      </div>
-      <div class="redes" aria-label="redes sociales">
-        <a href="https://github.com/usuario" aria-label="GitHub">GH</a>
-        <a href="https://linkedin.com/in/usuario" aria-label="LinkedIn">in</a>
-        <a href="https://instagram.com/usuario" aria-label="Instagram">IG</a>
-      </div>
-    </div>
-    <!-- Reemplazar por: <img src="foto.jpg" alt="Foto de Nombre Apellido"> -->
-    <figure class="foto"><div aria-hidden="true">NA</div></figure>
-  </section>
+  <header>
+    <a class="logo" href="#perfil">N<span>.</span>A</a>
+    <nav aria-label="Secciones del portafolio">
+      <ul>
+        <li><a href="#perfil">Perfil</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#consulta">Consulta</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <section id="sobre-mi">
-    <h2>Sobre <span>mí</span></h2>
-    <p class="lead">Un poco de quién soy y cómo trabajo.</p>
-    <div class="sobre">
+  <main id="contenido">
+    <section id="perfil">
       <div>
-        <p>Texto de presentación de ejemplo: aquí va un párrafo de 3 a 5 líneas que cuente quién eres, qué haces, en qué tecnologías te especializas y qué tipo de proyectos o empresas te interesan.</p>
-        <p>Un segundo párrafo opcional con algo más personal: cómo empezaste, qué te motiva o qué estás aprendiendo ahora.</p>
+        <p class="saludo">Hola, soy</p>
+        <h1>Nombre <span>Apellido</span></h1>
+        <p class="rol">Estudiante de programación web · Interés: diseño de páginas accesibles</p>
+        <h2>Perfil</h2>
+        <p>Me interesa crear páginas web claras y fáciles de recorrer, sobre todo para que cualquier persona encuentre lo que busca sin perderse. Estoy aprendiendo HTML y CSS en Aula Abierta y practico con proyectos pequeños cada semana.</p>
+        <p>Me gustaría participar en un proyecto en equipo que construya un sitio informativo, por ejemplo para una tienda de barrio o una organización comunitaria, donde pueda encargarme de la estructura y del diseño de la página.</p>
+        <a class="boton" href="#proyectos">Ver mis proyectos</a>
       </div>
-      <dl class="card">
-        <dt>Ubicación</dt><dd>Ciudad, País</dd>
-        <dt>Experiencia</dt><dd>X años</dd>
-        <dt>Idiomas</dt><dd>Español, Inglés (B1)</dd>
-        <dt>Disponibilidad</dt><dd>Tiempo completo / Remoto</dd>
-      </dl>
-    </div>
-    <ol class="fortalezas">
-      <li class="card">Trabajo en equipo</li>
-      <li class="card">Aprendizaje rápido</li>
-      <li class="card">Atención al detalle</li>
-      <li class="card">Comunicación clara</li>
-    </ol>
-  </section>
+      <div class="avatar" aria-hidden="true">NA</div>
+    </section>
 
-  <section id="servicios">
-    <h2>Lo que <span>hago</span></h2>
-    <p class="lead">Áreas en las que puedo aportar a tu proyecto.</p>
-    <div class="grid3">
-      <article class="card"><div class="icono">🎨</div><h3>Servicio 1</h3><p>Descripción breve del servicio, por ejemplo diseño de interfaces.</p></article>
-      <article class="card"><div class="icono">💻</div><h3>Servicio 2</h3><p>Descripción breve del servicio, por ejemplo desarrollo de sitios web.</p></article>
-      <article class="card"><div class="icono">📱</div><h3>Servicio 3</h3><p>Descripción breve del servicio, por ejemplo sitios adaptados a móviles.</p></article>
-    </div>
-  </section>
-
-  <section id="trayectoria">
-    <h2>Mi <span>trayectoria</span></h2>
-    <p class="lead">Experiencia laboral y formación.</p>
-    <div class="trayectoria">
-      <div>
-        <h3>Experiencia</h3>
-        <ol class="linea">
-          <li><time>2024 - Actualidad</time><h4>Cargo · Empresa</h4><p>Qué hiciste y un logro concreto.</p></li>
-          <li><time>2022 - 2024</time><h4>Cargo · Empresa</h4><p>Qué hiciste y un logro concreto.</p></li>
-        </ol>
+    <section id="formacion">
+      <h2>Formación</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <caption>Experiencias de aprendizaje y lo que aprendí en cada una</caption>
+          <thead>
+            <tr>
+              <th scope="col">Período</th>
+              <th scope="col">Experiencia</th>
+              <th scope="col">Aprendizaje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nov. 2026 - dic. 2026</td>
+              <td>Curso Programación web básica · Aula Abierta</td>
+              <td>Estructurar páginas con HTML semántico, crear tablas y formularios, y dar estilo con una hoja CSS externa.</td>
+            </tr>
+            <tr>
+              <td>Ene. 2026 - jun. 2026</td>
+              <td>Aprendizaje autónomo con tutoriales en línea</td>
+              <td>Usar el inspector del navegador para encontrar errores y probar cómo se ve una página en el celular.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div>
-        <h3>Educación</h3>
-        <ol class="linea">
-          <li><time>2020 - 2024</time><h4>Título · Institución</h4><p>Detalle opcional (énfasis, promedio, tesis).</p></li>
-          <li><time>2023</time><h4>Curso o certificación · Plataforma</h4><p>Detalle opcional.</p></li>
-        </ol>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <ul class="habilidades">
+        <li>
+          <strong>HTML semántico</strong>
+          Ejemplo de uso: en el <a href="#proyecto-recetario">recetario</a> usé un menú con enlaces a cada receta para llegar a ella desde su nombre.
+        </li>
+        <li>
+          <strong>CSS para móvil</strong>
+          Ajusto columnas y tamaños de letra para que el contenido quepa en pantallas de 375 px.
+        </li>
+        <li>
+          <strong>Trabajo en equipo</strong>
+          Reparto tareas y reviso el trabajo de mis compañeros antes de entregar.
+        </li>
+      </ul>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="proyectos">
+        <article class="proyecto" id="proyecto-recetario">
+          <h3>Recetario en una página</h3>
+          <figure>
+            <img src="img/proyecto-recetario.png" width="1200" height="750"
+                 alt="Captura del recetario: un menú superior con los nombres de tres recetas y debajo la primera receta con su lista de ingredientes.">
+            <figcaption>Captura de la página del recetario.</figcaption>
+          </figure>
+          <dl>
+            <dt>Objetivo</dt>
+            <dd>Organizar tres recetas en una sola página para que se pueda llegar a cada una sin desplazarse buscando.</dd>
+            <dt>Mi aporte</dt>
+            <dd>Escribí el HTML de las recetas, creé el menú con enlaces internos y le di estilo con CSS.</dd>
+            <dt>Resultado</dt>
+            <dd>Al probarlo, pude llegar a cada receta desde su nombre en el menú, también usando solo el teclado.</dd>
+          </dl>
+          <p><a href="proyectos/recetario.html">Abrir la demostración del recetario (página local)</a></p>
+
+          <div class="medio">
+            <p><strong>Audio: por qué usé un menú con enlaces internos</strong></p>
+            <audio controls preload="metadata" src="media/decision.wav">
+              Tu navegador no puede reproducir el audio. Puedes leer la transcripción debajo.
+            </audio>
+            <details>
+              <summary>Transcripción del audio</summary>
+              <p>En el recetario decidí poner un menú arriba con el nombre de cada receta. Cada nombre es un enlace a un identificador dentro de la misma página, así quien la visita llega a la receta que busca con un clic y no tiene que desplazarse buscándola. Lo probé con el mouse y con la tecla Tab, y en los dos casos llegué a cada receta.</p>
+            </details>
+          </div>
+        </article>
+
+        <article class="proyecto" id="proyecto-ficha">
+          <h3>Ficha de lectura</h3>
+          <dl>
+            <dt>Objetivo</dt>
+            <dd>Convertir el resumen de un libro en una página fácil de leer, con secciones y títulos claros.</dd>
+            <dt>Mi aporte</dt>
+            <dd>Dividí el texto en secciones, elegí los títulos y armé una lista con las ideas principales.</dd>
+            <dt>Resultado</dt>
+            <dd>Proyecto en desarrollo: ya tiene la estructura completa y me falta aplicar los estilos.</dd>
+          </dl>
+        </article>
       </div>
-    </div>
-    <ul class="chips" aria-label="habilidades">
-      <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Git</li><li>Figma</li><li>Habilidad 7</li>
-    </ul>
-  </section>
+    </section>
 
-  <section id="proyectos">
-    <h2>Proyectos <span>destacados</span></h2>
-    <p class="lead">Una selección de trabajos recientes.</p>
-    <div class="grid3">
-      <a class="card proyecto" href="#"><div class="miniatura">Proyecto 1</div><div><small>Tipo de proyecto</small><h3>Nombre del proyecto</h3><p>Qué es y con qué se hizo.</p></div></a>
-      <a class="card proyecto" href="#"><div class="miniatura">Proyecto 2</div><div><small>Tipo de proyecto</small><h3>Nombre del proyecto</h3><p>Qué es y con qué se hizo.</p></div></a>
-      <a class="card proyecto" href="#"><div class="miniatura">Proyecto 3</div><div><small>Tipo de proyecto</small><h3>Nombre del proyecto</h3><p>Qué es y con qué se hizo.</p></div></a>
-      <a class="card proyecto" href="#"><div class="miniatura">Proyecto 4</div><div><small>Tipo de proyecto</small><h3>Nombre del proyecto</h3><p>Qué es y con qué se hizo.</p></div></a>
-      <a class="card proyecto" href="#"><div class="miniatura">Proyecto 5</div><div><small>Tipo de proyecto</small><h3>Nombre del proyecto</h3><p>Qué es y con qué se hizo.</p></div></a>
-      <a class="card proyecto" href="#"><div class="miniatura">Proyecto 6</div><div><small>Tipo de proyecto</small><h3>Nombre del proyecto</h3><p>Qué es y con qué se hizo.</p></div></a>
-    </div>
-  </section>
+    <section id="consulta">
+      <h2>Consulta</h2>
+      <p>Elige uno de mis proyectos y un tema sobre el que quieras conversar. Es una consulta de demostración: no pide datos personales.</p>
+      <form action="consulta.html" method="get">
+        <div>
+          <label for="proyecto">Proyecto</label>
+          <select id="proyecto" name="proyecto" required>
+            <option value="">Elige un proyecto</option>
+            <option value="recetario">Recetario en una página</option>
+            <option value="ficha-lectura">Ficha de lectura</option>
+          </select>
+        </div>
+        <div>
+          <label for="tema">Tema de interés</label>
+          <select id="tema" name="tema" required>
+            <option value="">Elige un tema</option>
+            <option value="diseno">Diseño</option>
+            <option value="aprendizaje">Aprendizaje</option>
+            <option value="accesibilidad">Accesibilidad</option>
+          </select>
+        </div>
+        <button class="boton" type="submit">Enviar consulta</button>
+      </form>
+      <p class="nota">Al enviar, la página consulta.html muestra la selección. Los valores viajan en la dirección (método GET).</p>
+    </section>
+  </main>
 
-  <section id="contacto">
-    <h2>¿Trabajamos <span>juntos</span>?</h2>
-    <p class="lead">Escríbeme por el medio que prefieras y te respondo pronto.</p>
-    <div class="medios">
-      <a class="card" href="mailto:correo@ejemplo.com"><span>Correo</span>correo@ejemplo.com</a>
-      <a class="card" href="https://wa.me/570000000000"><span>WhatsApp</span>+57 300 000 0000</a>
-      <a class="card" href="tel:+570000000000"><span>Teléfono</span>+57 300 000 0000</a>
-      <div class="card"><span>Ubicación</span>Ciudad, País</div>
-    </div>
-    <a class="btn fill" href="mailto:correo@ejemplo.com">Enviar un correo</a>
-  </section>
-</main>
-
-<footer>© 2026 Nombre Apellido · Hecho con HTML y CSS</footer>
-<a class="arriba" href="#inicio" aria-label="Volver arriba">↑</a>
+  <footer>
+    <p>© 2026 Nombre Apellido · Proyecto final del curso Programación web básica · Aula Abierta</p>
+  </footer>
 </body>
 </html>

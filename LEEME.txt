@@ -1,0 +1,98 @@
+NOTA DE PRUEBAS - Mi portafolio web
+Autor(a): Nombre Apellido
+Curso: Programación web básica - Aula Abierta
+Fecha de entrega: martes 22 de diciembre de 2026
+Sitio publicado: https://noddless17.github.io/
+
+
+1. ESTRUCTURA DEL REPOSITORIO
+-----------------------------
+index.html                    Portafolio en formato de CV (Perfil, Formación, Habilidades, Proyectos, Consulta).
+consulta.html                 Página de destino del formulario de demostración.
+LEEME.txt                     Esta nota de pruebas.
+css/estilos.css               Hoja de estilos externa (la usan index.html y consulta.html).
+img/proyecto-recetario.png    Captura del proyecto Recetario.
+media/decision.wav            Audio que explica una decisión del proyecto Recetario.
+proyectos/recetario.html      Demostración del proyecto Recetario (evidencia enlazada desde el CV).
+
+Todos los recursos se cargan con rutas relativas, así el sitio funciona igual al clonarlo.
+
+
+2. CONSULTA CON GET
+-------------------
+Al elegir "Recetario en una página" y "Diseño" y pulsar "Enviar consulta",
+el navegador abrió:
+
+    consulta.html?proyecto=recetario&tema=diseno
+
+La parte que empieza por ? es:
+
+    ?proyecto=recetario&tema=diseno
+
+- "?" separa la dirección de la página de los datos enviados.
+- proyecto=recetario  -> lo produjo la lista desplegable "Proyecto" (select con name="proyecto").
+                         "recetario" es el value de la opción elegida.
+- "&" separa un par del siguiente.
+- tema=diseno         -> lo produjo la lista desplegable "Tema de interés" (select con name="tema").
+                         "diseno" es el value de la opción "Diseño".
+
+Cada par es nombre=valor: el nombre sale del atributo name del control y el valor
+del atributo value de la opción seleccionada.
+
+
+3. QUÉ PASARÍA CON POST
+-----------------------
+Con method="post" los valores no aparecerían en la dirección. Viajarían en el cuerpo
+(body) de la petición HTTP que el navegador envía al servidor, con el mismo formato
+proyecto=recetario&tema=diseno. No quedarían en el historial ni en la barra de direcciones.
+
+Para guardarlos, un servidor tendría que:
+  1. Recibir la petición POST en la dirección indicada en action.
+  2. Leer el cuerpo y separar cada par nombre=valor.
+  3. Validar los datos (que no estén vacíos y que sean opciones permitidas).
+  4. Guardarlos, por ejemplo en una base de datos o en un archivo.
+  5. Responder con una página de confirmación.
+
+Este sitio es estático (GitHub Pages no ejecuta código de servidor), por eso se usa GET
+y consulta.html solo muestra los valores que llegan en la dirección.
+
+
+4. PRUEBAS REALIZADAS Y OBSERVACIONES
+-------------------------------------
+[ ] Copia clonada: clonar el repositorio en una carpeta nueva y abrir index.html desde ella.
+    (Pendiente: hacerlo antes de entregar y registrar aquí el resultado.)
+
+[x] Menú con teclado: con la tecla Tab el foco pasa por "Saltar al contenido", el logo
+    y los cinco enlaces del menú. Cada uno muestra un borde naranja visible. Con Enter
+    sobre "Formación" la página baja a esa sección. Los cinco destinos funcionan.
+
+[x] Evidencia: el enlace "Abrir la demostración del recetario (página local)" abre
+    proyectos/recetario.html, y desde allí "Volver al portafolio" regresa al CV.
+
+[x] Medio: el audio tiene controles, se reproduce y debajo está su transcripción.
+
+[x] Formulario vacío: al pulsar "Enviar consulta" sin elegir nada, el navegador no envía
+    el formulario y muestra un aviso en la lista "Proyecto".
+
+[x] Formulario completo: con las dos opciones elegidas se abre consulta.html con
+    ?proyecto=recetario&tema=diseno y la página muestra los dos pares y un enlace
+    "Volver al CV".
+
+[x] Vista móvil a 375 px: el texto, la imagen y el audio caben en la pantalla.
+    La tabla de formación se desplaza horizontalmente solo dentro de su recuadro;
+    la página completa no tiene desplazamiento horizontal.
+
+Correcciones hechas durante las pruebas:
+- La sección Perfil no tenía título h2; se añadió "Perfil" debajo del h1.
+- El bloque del audio tenía un h3 propio y parecía un tercer proyecto; se movió dentro
+  del proyecto Recetario para que cada h3 corresponda a un proyecto.
+
+
+5. FUENTES Y CRÉDITOS
+---------------------
+- Tipografías: Georgia y Segoe UI, fuentes del sistema (no se descarga ninguna fuente).
+- Imagen img/proyecto-recetario.png: captura propia de proyectos/recetario.html.
+- Audio media/decision.wav: grabación propia.
+- Diseño inspirado en el portafolio de Santiago Mesa (https://santiagomesa.netlify.app/):
+  fondo oscuro, color de acento y menú superior. El código y los textos son propios.
+- Estructura HTML basada en los ejemplos del curso (https://github.com/altair3542/Periodo_12).

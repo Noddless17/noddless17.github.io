@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta recibida | Nombre Apellido</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">N<span>.</span>A</a>
+    <nav aria-label="Navegación">
+      <ul>
+        <li><a href="index.html">Volver al CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="destino">
+    <h1>Consulta de demostración</h1>
+    <p>Esta página es el destino de prueba del formulario de mi portafolio. Es un sitio estático: no se guarda ni se envía ningún dato a un servidor.</p>
+    <p>Los valores que elegiste viajan en la dirección de esta página, después del signo <strong>?</strong>:</p>
+    <ul id="valores">
+      <li>No llegó ninguna selección. Vuelve al formulario y elige un proyecto y un tema.</li>
+    </ul>
+    <p><a class="boton" href="index.html#consulta">Volver al CV</a></p>
+  </main>
+
+  <footer>
+    <p>© 2026 Nombre Apellido · Proyecto final del curso Programación web básica</p>
+  </footer>
+
+  <script>
+    // Muestra cada par nombre=valor que llegó en la dirección (?proyecto=...&tema=...)
+    const datos = new URLSearchParams(location.search);
+    const lista = document.getElementById("valores");
+    if ([...datos.keys()].length) {
+      lista.textContent = "";
+      for (const [nombre, valor] of datos) {
+        const li = document.createElement("li");
+        li.textContent = nombre + " = " + valor;
+        lista.append(li);
+      }
+    }
+  </script>
+</body>
+</html>
