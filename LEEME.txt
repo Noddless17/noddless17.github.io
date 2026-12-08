@@ -1,5 +1,5 @@
 NOTA DE PRUEBAS - Mi portafolio web
-Autor(a): Nombre Apellido
+Autor(a): Johan García Solano
 Curso: Programación web básica - Aula Abierta
 Fecha de entrega: martes 22 de diciembre de 2026
 Sitio publicado: https://noddless17.github.io/
