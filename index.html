@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portafolio web en formato de CV de Johan García Solano, desarrollador de software.">
-  <title>Johan García Solano | Portafolio CV</title>
-  <link rel="stylesheet" href="css/estilos.css">
+  <title>Portafolio Johan G.</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -31,7 +31,7 @@
         <p class="rol">Desarrollador de software y analista de datos · Medellín, Colombia</p>
         <h2>Perfil</h2>
         <p>Soy técnico desarrollador de software y analista de datos, apasionado por las matemáticas y la tecnología. Me gusta transformar ideas y datos en soluciones reales, eficientes y fáciles de usar.</p>
-        <p>Disfruto trabajar con lógica, números y sistemas, y siempre estoy buscando aprender nuevas herramientas, mejorar mis proyectos y enfrentar retos que me permitan crecer tanto a nivel técnico como profesional. Me caracteriza la curiosidad, la disciplina y las ganas de crear tecnología que realmente aporte valor.</p>
+        <p>Disfruto trabajar con lógica, números y sistemas, y siempre estoy buscando aprender nuevas herramientas, mejorar mis proyectos y enfrentar retos que me permitan crecer tanto a nivel técnico como profesional. Me caracteriza la curiosidad, la disciplina y las ganas de crear tecnología que realmente aporte valor. Me gustaría participar en proyectos de software para empresas o instituciones educativas, donde pueda encargarme de las bases de datos y del análisis de la información.</p>
         <a class="boton" href="#proyectos">Ver mis proyectos</a>
       </div>
       <div class="avatar" aria-hidden="true">JG</div>
@@ -51,14 +51,14 @@
           </thead>
           <tbody>
             <tr>
-              <td>Nov. 2026 - dic. 2026</td>
-              <td>Curso Programación web básica · Aula Abierta</td>
-              <td>Estructurar páginas con HTML semántico, crear tablas y formularios, y dar estilo con una hoja CSS externa.</td>
+              <td>2025 - 2026</td>
+              <td>Técnico en Desarrollo de Software</td>
+              <td>Lógica de programación con Python, programación orientada a objetos con C# .NET, diseño y consulta de bases de datos, y trabajo en equipo en proyectos de software.</td>
             </tr>
             <tr>
-              <td>Ene. 2026 - jun. 2026</td>
-              <td>Aprendizaje autónomo con tutoriales en línea</td>
-              <td>Usar el inspector del navegador para encontrar errores y probar cómo se ve una página en el celular.</td>
+              <td>Nov. 2026 - dic. 2026</td>
+              <td>Curso Programación web básica · Aula Abierta</td>
+              <td>Estructurar páginas con HTML semántico, crear tablas y formularios, dar estilo con una hoja CSS externa y probar la página en el celular.</td>
             </tr>
           </tbody>
         </table>
@@ -86,31 +86,31 @@
     <section id="proyectos">
       <h2>Proyectos</h2>
       <div class="proyectos">
-        <article class="proyecto" id="proyecto-recetario">
-          <h3>Recetario en una página</h3>
+        <article class="proyecto" id="proyecto-institucional">
+          <h3>Software institucional en C# .NET</h3>
           <figure>
-            <img src="img/proyecto-recetario.png" width="1200" height="750"
-                 alt="Captura del recetario: un menú superior con los nombres de tres recetas y debajo la primera receta con su lista de ingredientes.">
-            <figcaption>Captura de la página del recetario.</figcaption>
+            <img src="software-institucional.png" width="994" height="420"
+                 alt="Tres páginas del documento del proyecto: los dos logos de INDEX Soluciones Digitales SAS, la tabla de contenido y la introducción del software institucional.">
+            <figcaption>Páginas del documento del proyecto.</figcaption>
           </figure>
           <dl>
             <dt>Objetivo</dt>
-            <dd>Organizar tres recetas en una sola página para que se pueda llegar a cada una sin desplazarse buscando.</dd>
+            <dd>Desarrollar, con C# .NET Framework y arquitectura en capas, un sistema para consultar la oferta educativa de un instituto: listas desplegables que se cargan según la opción elegida, fichas académicas automáticas y datos guardados en un archivo local para funcionar sin internet.</dd>
             <dt>Mi aporte</dt>
-            <dd>Escribí el HTML de las recetas, creé el menú con enlaces internos y le di estilo con CSS.</dd>
+            <dd>Trabajé en un equipo de tres personas con la empresa del proyecto, INDEX Soluciones Digitales SAS. Programé el módulo de seguridad (inicio de sesión) y la lectura y escritura de los datos en el archivo BaseDatos.txt.</dd>
             <dt>Resultado</dt>
-            <dd>Al probarlo, pude llegar a cada receta desde su nombre en el menú, también usando solo el teclado.</dd>
+            <dd>Software funcional y sin errores. Obtuvimos una nota de 5.0.</dd>
           </dl>
-          <p><a href="proyectos/recetario.html">Abrir la demostración del recetario (página local)</a></p>
+          <p><a href="software-institucional.png">Ver en tamaño completo las páginas del documento del software institucional (captura)</a></p>
 
           <div class="medio">
-            <p><strong>Audio: por qué usé un menú con enlaces internos</strong></p>
-            <audio controls preload="metadata" src="media/decision.wav">
+            <p><strong>Audio: por qué guardamos los datos en un archivo local</strong></p>
+            <audio controls preload="metadata" src="decision.wav">
               Tu navegador no puede reproducir el audio. Puedes leer la transcripción debajo.
             </audio>
             <details>
               <summary>Transcripción del audio</summary>
-              <p>En el recetario decidí poner un menú arriba con el nombre de cada receta. Cada nombre es un enlace a un identificador dentro de la misma página, así quien la visita llega a la receta que busca con un clic y no tiene que desplazarse buscándola. Lo probé con el mouse y con la tecla Tab, y en los dos casos llegué a cada receta.</p>
+              <p>En el software institucional decidimos guardar la información en un archivo de texto, BaseDatos.txt, en el mismo computador. Así el sistema funciona sin conexión a internet y sin instalar un servidor de base de datos, algo útil para un instituto que no siempre tiene buena conexión. Para que funcionara en cualquier PC, el programa busca el archivo en la misma carpeta desde donde se abre la aplicación.</p>
             </details>
           </div>
         </article>
@@ -123,7 +123,7 @@
             <dt>Mi aporte</dt>
             <dd>Programé el software en Python (backend) como trabajo final de la guía de Desarrollo de software (lógica de programación).</dd>
             <dt>Resultado</dt>
-            <dd>[Pendiente: qué resultado obtuve y cómo comprobé que funciona.]</dd>
+            <dd>Software funcional y sin errores. Obtuve una nota de 5.0 en el trabajo final.</dd>
           </dl>
         </article>
       </div>
@@ -137,7 +137,7 @@
           <label for="proyecto">Proyecto</label>
           <select id="proyecto" name="proyecto" required>
             <option value="">Elige un proyecto</option>
-            <option value="recetario">Recetario en una página</option>
+            <option value="institucional">Software institucional en C# .NET</option>
             <option value="restaurante">Menú de restaurante en Python</option>
           </select>
         </div>

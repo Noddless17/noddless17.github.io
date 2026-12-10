@@ -10,31 +10,32 @@ Sitio publicado: https://noddless17.github.io/
 index.html                    Portafolio en formato de CV (Perfil, Formación, Habilidades, Proyectos, Consulta).
 consulta.html                 Página de destino del formulario de demostración.
 LEEME.txt                     Esta nota de pruebas.
-css/estilos.css               Hoja de estilos externa (la usan index.html y consulta.html).
-img/proyecto-recetario.png    Captura del proyecto Recetario.
-media/decision.wav            Audio que explica una decisión del proyecto Recetario.
-proyectos/recetario.html      Demostración del proyecto Recetario (evidencia enlazada desde el CV).
+estilos.css                   Hoja de estilos externa (la usan index.html y consulta.html).
+software-institucional.png    Captura del documento del proyecto Software institucional
+                              (imagen del proyecto y evidencia enlazada desde el CV).
+decision.wav                  Audio que explica una decisión del proyecto Software institucional.
 
-Todos los recursos se cargan con rutas relativas, así el sitio funciona igual al clonarlo.
+Todos los archivos están en la misma carpeta y se cargan con rutas relativas, así el sitio
+funciona igual al clonarlo o al descargarlo.
 
 
 2. CONSULTA CON GET
 -------------------
-Al elegir "Recetario en una página" y "Diseño" y pulsar "Enviar consulta",
+Al elegir "Software institucional en C# .NET" y "Diseño" y pulsar "Enviar consulta",
 el navegador abrió:
 
-    consulta.html?proyecto=recetario&tema=diseno
+    consulta.html?proyecto=institucional&tema=diseno
 
 La parte que empieza por ? es:
 
-    ?proyecto=recetario&tema=diseno
+    ?proyecto=institucional&tema=diseno
 
 - "?" separa la dirección de la página de los datos enviados.
-- proyecto=recetario  -> lo produjo la lista desplegable "Proyecto" (select con name="proyecto").
-                         "recetario" es el value de la opción elegida.
+- proyecto=institucional -> lo produjo la lista desplegable "Proyecto" (select con name="proyecto").
+                           "institucional" es el value de la opción elegida.
 - "&" separa un par del siguiente.
-- tema=diseno         -> lo produjo la lista desplegable "Tema de interés" (select con name="tema").
-                         "diseno" es el value de la opción "Diseño".
+- tema=diseno            -> lo produjo la lista desplegable "Tema de interés" (select con name="tema").
+                           "diseno" es el value de la opción "Diseño".
 
 Cada par es nombre=valor: el nombre sale del atributo name del control y el valor
 del atributo value de la opción seleccionada.
@@ -44,7 +45,7 @@ del atributo value de la opción seleccionada.
 -----------------------
 Con method="post" los valores no aparecerían en la dirección. Viajarían en el cuerpo
 (body) de la petición HTTP que el navegador envía al servidor, con el mismo formato
-proyecto=recetario&tema=diseno. No quedarían en el historial ni en la barra de direcciones.
+proyecto=institucional&tema=diseno. No quedarían en el historial ni en la barra de direcciones.
 
 Para guardarlos, un servidor tendría que:
   1. Recibir la petición POST en la dirección indicada en action.
@@ -66,8 +67,8 @@ y consulta.html solo muestra los valores que llegan en la dirección.
     y los cinco enlaces del menú. Cada uno muestra un borde naranja visible. Con Enter
     sobre "Formación" la página baja a esa sección. Los cinco destinos funcionan.
 
-[x] Evidencia: el enlace "Abrir la demostración del recetario (página local)" abre
-    proyectos/recetario.html, y desde allí "Volver al portafolio" regresa al CV.
+[x] Evidencia: el enlace "Ver en tamaño completo las páginas del documento del software
+    institucional (captura)" abre la captura software-institucional.png.
 
 [x] Medio: el audio tiene controles, se reproduce y debajo está su transcripción.
 
@@ -75,7 +76,7 @@ y consulta.html solo muestra los valores que llegan en la dirección.
     el formulario y muestra un aviso en la lista "Proyecto".
 
 [x] Formulario completo: con las dos opciones elegidas se abre consulta.html con
-    ?proyecto=recetario&tema=diseno y la página muestra los dos pares y un enlace
+    ?proyecto=institucional&tema=diseno y la página muestra los dos pares y un enlace
     "Volver al CV".
 
 [x] Vista móvil a 375 px: el texto, la imagen y el audio caben en la pantalla.
@@ -85,14 +86,18 @@ y consulta.html solo muestra los valores que llegan en la dirección.
 Correcciones hechas durante las pruebas:
 - La sección Perfil no tenía título h2; se añadió "Perfil" debajo del h1.
 - El bloque del audio tenía un h3 propio y parecía un tercer proyecto; se movió dentro
-  del proyecto Recetario para que cada h3 corresponda a un proyecto.
+  del primer proyecto para que cada h3 corresponda a un proyecto.
+- Al subir los archivos sueltos a GitHub, la hoja de estilos quedaba fuera de la carpeta css/
+  y la página se veía sin diseño. Se dejaron todos los archivos en la misma carpeta y se
+  cambiaron las rutas (estilos.css, software-institucional.png, decision.wav).
 
 
 5. FUENTES Y CRÉDITOS
 ---------------------
 - Tipografías: Georgia y Segoe UI, fuentes del sistema (no se descarga ninguna fuente).
-- Imagen img/proyecto-recetario.png: captura propia de proyectos/recetario.html.
-- Audio media/decision.wav: grabación propia.
+- Imagen software-institucional.png: captura del documento del proyecto Software
+  institucional, con los logos de INDEX Soluciones Digitales SAS creados para ese proyecto.
+- Audio decision.wav: grabación propia.
 - Diseño inspirado en el portafolio de Santiago Mesa (https://santiagomesa.netlify.app/):
   fondo oscuro, color de acento y menú superior. El código y los textos son propios.
 - Estructura HTML basada en los ejemplos del curso (https://github.com/altair3542/Periodo_12).
